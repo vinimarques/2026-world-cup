@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(curl -fsSL \"https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.quali_playoffs.json\" -o src/data/quali_playoffs.json)",
+      "Bash(node -e \"const d=require\\('./src/data/quali_playoffs.json'\\); console.log\\('matches:',d.matches.length\\); console.log\\(JSON.stringify\\(d.matches.slice\\(0,3\\),null,2\\)\\); const rounds=[...new Set\\(d.matches.map\\(m=>m.round\\)\\)]; console.log\\('ROUNDS:'\\); rounds.forEach\\(r=>console.log\\(' -',r\\)\\);\")",
+      "Bash(git checkout *)"
     ]
   }
 }

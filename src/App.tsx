@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { MatchList } from './components/MatchList';
 import { useWorldCup } from './hooks/useWorldCup';
 import { useLanguage } from './i18n/LanguageContext';
+import { kickoffOf } from './lib/datetime';
 import { groupLetterOf, isKnockout, resolveTeamLabel } from './lib/teams';
 import type { Match } from './types';
 
@@ -24,7 +25,11 @@ export function App() {
 
   const filtered = useMemo<Match[]>(() => {
     const q = query.trim().toLowerCase();
+    const now = Date.now();
     return matches.filter((m) => {
+      // Hide matches whose kickoff has already passed.
+      if (kickoffOf(m).getTime() < now) return false;
+
       if (mode === 'groups') {
         if (!m.group) return false;
         if (group && groupLetterOf(m.group) !== group) return false;

@@ -6,6 +6,13 @@ match and an optional **.ics download** that embeds a reminder **1 hour before k
 
 Styled with the BMW M design system documented in [`DESIGN.md`](./DESIGN.md).
 
+## Documentation
+
+- [`README.md`](./README.md) — this file: product overview, scripts, feature notes.
+- [`ARCHITECTURE.md`](./ARCHITECTURE.md) — how the modules fit together (data flow, time handling, i18n, calendar export, build).
+- [`AGENT.md`](./AGENT.md) — guide for AI coding agents working in this repo (conventions, commands, common pitfalls).
+- [`DESIGN.md`](./DESIGN.md) — the BMW M design system (colors, type, tokens).
+
 ## Stack
 
 - **Vite + React + TypeScript** — static build, deployable anywhere.
