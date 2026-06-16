@@ -4,7 +4,15 @@
       "Bash(npm run *)",
       "Bash(curl -fsSL \"https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.quali_playoffs.json\" -o src/data/quali_playoffs.json)",
       "Bash(node -e \"const d=require\\('./src/data/quali_playoffs.json'\\); console.log\\('matches:',d.matches.length\\); console.log\\(JSON.stringify\\(d.matches.slice\\(0,3\\),null,2\\)\\); const rounds=[...new Set\\(d.matches.map\\(m=>m.round\\)\\)]; console.log\\('ROUNDS:'\\); rounds.forEach\\(r=>console.log\\(' -',r\\)\\);\")",
-      "Bash(git checkout *)"
+      "Bash(git checkout *)",
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}  type=%{content_type}  size=%{size_download}\\\\n\" http://localhost:4737/favicon.svg)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}  type=%{content_type}\\\\n\" http://localhost:4737/favicon.ico)",
+      "Bash(kill %1)",
+      "Bash(node -e \"try{require.resolve\\('sharp'\\);console.log\\('sharp available'\\)}catch\\(e\\){console.log\\('no sharp'\\)}\")",
+      "Bash(rsvg-convert -w 180 -h 180 favicon.svg -o apple-touch-icon.png)",
+      "Bash(rsvg-convert -w 32 -h 32 favicon.svg -o favicon-32.png)",
+      "Bash(rsvg-convert -w 192 -h 192 favicon.svg -o icon-192.png)"
     ]
   }
 }
