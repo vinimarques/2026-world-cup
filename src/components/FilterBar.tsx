@@ -47,6 +47,9 @@ export function FilterBar({
             {tab.label}
           </button>
         ))}
+        <a className="filter-tab filter-tab--link" href="#past-matches">
+          {t('filter.past')}
+        </a>
       </div>
 
       {mode === 'groups' && (

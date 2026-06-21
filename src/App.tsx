@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { FilterBar, type FilterMode } from './components/FilterBar';
 import { Header } from './components/Header';
 import { MatchList } from './components/MatchList';
+import { PastMatches } from './components/PastMatches';
 import { useWorldCup } from './hooks/useWorldCup';
 import { useLanguage } from './i18n/LanguageContext';
 import { kickoffOf } from './lib/datetime';
@@ -25,11 +26,7 @@ export function App() {
 
   const filtered = useMemo<Match[]>(() => {
     const q = query.trim().toLowerCase();
-    const now = Date.now();
     return matches.filter((m) => {
-      // Hide matches whose kickoff has already passed.
-      if (kickoffOf(m).getTime() < now) return false;
-
       if (mode === 'groups') {
         if (!m.group) return false;
         if (group && groupLetterOf(m.group) !== group) return false;
@@ -52,6 +49,16 @@ export function App() {
     });
   }, [matches, mode, group, query, lang, t]);
 
+  const { upcoming, past } = useMemo(() => {
+    const now = Date.now();
+    const upcoming: Match[] = [];
+    const past: Match[] = [];
+    for (const m of filtered) {
+      (kickoffOf(m).getTime() < now ? past : upcoming).push(m);
+    }
+    return { upcoming, past };
+  }, [filtered]);
+
   return (
     <div className="app">
       <Header />
@@ -71,7 +78,8 @@ export function App() {
               groupLetters={groupLetters}
             />
             <p className="local-note">{t('match.local_note')}</p>
-            <MatchList matches={filtered} />
+            <MatchList matches={upcoming} />
+            {past.length > 0 && <PastMatches matches={past} />}
           </>
         )}
       </main>
