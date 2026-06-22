@@ -6,6 +6,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     'app.title': 'FIFA World Cup 2026',
     'app.subtitle': 'Every match. Save any game to your calendar.',
     'lang.switch': 'PT',
+    'filter.nav_label': 'Match filters',
     'filter.all': 'All',
     'filter.groups': 'Groups',
     'filter.knockout': 'Knockout',
@@ -16,6 +17,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     'state.fallback':
       "Couldn't reach the live feed — showing the bundled schedule, which may be out of date.",
     'match.vs': 'vs',
+    'match.save': 'Save',
     'match.save_gcal': 'Save to Google Calendar',
     'match.download_ics': 'Download .ics (1h reminder)',
     'match.local_note': 'Kickoff shown in your local time',
@@ -47,6 +49,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     'app.title': 'Copa do Mundo FIFA 2026',
     'app.subtitle': 'Todos os jogos. Salve qualquer partida no seu calendário.',
     'lang.switch': 'EN',
+    'filter.nav_label': 'Filtros de partidas',
     'filter.all': 'Todos',
     'filter.groups': 'Grupos',
     'filter.knockout': 'Mata-mata',
@@ -57,6 +60,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     'state.fallback':
       'Não foi possível acessar os dados ao vivo — exibindo a tabela local, que pode estar desatualizada.',
     'match.vs': 'x',
+    'match.save': 'Salvar',
     'match.save_gcal': 'Salvar no Google Agenda',
     'match.download_ics': 'Baixar .ics (lembrete 1h)',
     'match.local_note': 'Horário exibido no seu fuso local',

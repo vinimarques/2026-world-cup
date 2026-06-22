@@ -31,32 +31,35 @@ export function FilterBar({
 
   return (
     <div className="filter-bar">
-      <div className="filter-bar__tabs" role="tablist">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={mode === tab.id}
-            className={`filter-tab${mode === tab.id ? ' is-active' : ''}`}
-            onClick={() => {
-              onModeChange(tab.id);
-              if (tab.id !== 'groups') onGroupChange(null);
-            }}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <nav className="filter-bar__nav" aria-label={t('filter.nav_label')}>
+        <div className="filter-bar__tabs" role="tablist">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === tab.id}
+              className={`filter-tab${mode === tab.id ? ' is-active' : ''}`}
+              onClick={() => {
+                onModeChange(tab.id);
+                if (tab.id !== 'groups') onGroupChange(null);
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
         <a className="filter-tab filter-tab--link" href="#past-matches">
           {t('filter.past')}
         </a>
-      </div>
+      </nav>
 
       {mode === 'groups' && (
         <div className="filter-bar__groups">
           <button
             type="button"
             className={`group-chip${group === null ? ' is-active' : ''}`}
+            aria-pressed={group === null}
             onClick={() => onGroupChange(null)}
           >
             {t('filter.all')}
@@ -66,6 +69,7 @@ export function FilterBar({
               key={g}
               type="button"
               className={`group-chip${group === g ? ' is-active' : ''}`}
+              aria-pressed={group === g}
               onClick={() => onGroupChange(g)}
             >
               {g}
